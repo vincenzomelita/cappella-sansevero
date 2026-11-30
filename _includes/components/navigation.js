@@ -39,15 +39,8 @@ module.exports = function(eleventyConfig) {
     })
 
     const navBarLabel = ({ label, short_title, title }) => {
-  const displayTitle = currentLang === 'en'
-    ? truncate(title, 34)
-    : short_title || truncate(title, 34)
-
-  return pageTitle({
-    label,
-    title: displayTitle
-  })
-}
+      return pageTitle({ label, title: short_title || truncate(title, 34)})
+    }
 
     const navBarStartButton = () => {
       if (!isHomePage) return ''

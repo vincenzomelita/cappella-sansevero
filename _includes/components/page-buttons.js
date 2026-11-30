@@ -57,7 +57,7 @@ module.exports = function(eleventyConfig) {
           <a href="${nextPage.url}">
             <span class="nav-title">${localizedNextButtonText}</span>\u0020${icon({
               type: 'right-arrow',
-              description: 'Go back next page'
+              description: 'Go to next page'
             })}
           </a>
 
