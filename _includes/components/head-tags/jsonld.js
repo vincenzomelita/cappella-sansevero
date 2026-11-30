@@ -14,16 +14,25 @@ module.exports = function(eleventyConfig) {
 
   return function ({ canonicalURL, page }) {
     const { abstract, contributor, cover, title } = page
-    const pageContributors = contributor ? contributor
-      .map((contributor, { id }) => {
-        contributor = id ? publication.contributor[id] : contributor
-        if (!contributor) return
-        const { full_name, first_name, last_name } = contributor
-        return {
-          type: 'Person',
-          name: full_name || `${first_name} ${last_name}`
-        }
-      }) : []
+    const pageLang = page.lang || publication.language || 'it'
+    const publicationTitle = pageLang === 'en'
+      ? publication.title_en || publication.title
+      : publication.title
+    const publicationDescription = pageLang === 'en'
+      ? publication.description.full_en || publication.description.one_line_en || publication.description.full || publication.description.one_line || ''
+      : publication.description.full || publication.description.one_line || ''
+
+    const pageContributors = contributor
+      ? contributor.map((contributor, { id }) => {
+          contributor = id ? publication.contributor[id] : contributor
+          if (!contributor) return
+          const { full_name, first_name, last_name } = contributor
+          return {
+            type: 'Person',
+            name: full_name || `${first_name} ${last_name}`
+          }
+        }).filter(Boolean)
+      : []
 
     const publicationContributors = publication.contributor
       .filter((contributor) => contributor.type === 'primary')
@@ -39,31 +48,37 @@ module.exports = function(eleventyConfig) {
       })
 
     const isbn = publication.identifier.isbn
-    const publicationDescription = publication.description.full || ''
+    const promoImage = publication.promo_image
+      ? new URL(path.posix.join(imageDir, publication.promo_image), publication.url).toString()
+      : undefined
+    const pageImage = cover
+      ? new URL(path.posix.join(imageDir, cover), publication.url).toString()
+      : promoImage
 
     const Book = {
       type: 'Book',
-      name: publication.title,
+      name: publicationTitle,
       description: publicationDescription.replace(/\n/g,' '),
-      isbn: isbn && isbn.replace(/-/g, '')
+      isbn: isbn && isbn.replace(/-/g, ''),
+      inLanguage: pageLang
     }
 
     const Periodical = {
       type: 'PublicationIssue',
-      name:  publication.title,
+      name: publicationTitle,
       description: publicationDescription.replace(/\n/g,' '),
       issueNumber: publication.series_issue_number,
       isPartOf: {
         type: 'Periodical',
-        name: publication.title,
+        name: publicationTitle,
         issn: publication.identifier.issn
       }
     }
 
-    // publication.pub_type === null
     const WebSite = {
       type: 'WebSite',
-      name: publication.title,
+      name: publicationTitle,
+      inLanguage: pageLang
     }
 
     const partOf = (type) => {
@@ -92,35 +107,45 @@ module.exports = function(eleventyConfig) {
         }
       })
 
-    const publisher = {
-      type: 'Organization',
-      name: publication.publisher.name,
-      location: {
-        type: 'PostalAddress',
-        addressLocality: publication.publisher.location
-      },
-      identifier: publication.publisher.url
-    }
+    const publishers = publication.publisher.map(({ name, location, url }) => {
+      const publisher = {
+        type: 'Organization',
+        name,
+        identifier: url
+      }
+      if (location) {
+        publisher.location = {
+          type: 'PostalAddress',
+          addressLocality: location
+        }
+      }
+      return publisher
+    })
+
+    const revision = Array.isArray(publication.revision_history)
+      ? publication.revision_history.find(({ date }) => date)
+      : publication.revision_history
 
     const Article = {
       '@type': 'Article',
       author: [...pageContributors],
-      description: abstract && abstract.replace(/\n/g,' '),
-      headline: title,
-      image: cover && path.join(imageDir, cover),
+      description: (abstract || publicationDescription).replace(/\n/g,' '),
+      headline: title || publicationTitle,
+      image: pageImage,
+      inLanguage: pageLang,
       partOf: {
         ...partOf(publication.pub_type),
         about,
         author: [...publicationContributors],
         datePublished: publication.pub_date,
-        dateModified: publication.revision_history.date,
-        image: publication.promo_image && path.join(imageDir, publication.promo_image),
+        dateModified: revision && revision.date,
+        image: promoImage,
         license: publication.license.url,
         keywords: publication.subject
-          .filter(({ type }) => type === 'keyword')
-          .map((name) => name)
+          .filter(({ type }) => type === 'keyword' || type === 'keywords')
+          .map(({ name }) => name)
           .toString(),
-        publisher: [publisher],
+        publisher: publishers,
         url: publication.url
       },
       url: canonicalURL

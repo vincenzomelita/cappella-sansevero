@@ -1,3 +1,5 @@
+const path = require('path')
+
 /**
  * Renders <head> <meta> data tags for Open Graph protocol data
  *
@@ -8,15 +10,29 @@
  */
 module.exports = function(eleventyConfig) {
   const { config, publication } = eleventyConfig.globalData
+  const { imageDir } = config.figures
 
   return function ({ page }) {
-    const { description, identifier, promo_image, pub_date, pub_type, url } = publication
+    const { identifier, promo_image, pub_date, pub_type, url } = publication
     const pageType = page && page.type
+    const pageLang = page && page.lang ? page.lang : publication.language || 'it'
+    const publicationTitle = pageLang === 'en'
+      ? publication.title_en || publication.title
+      : publication.title
+    const description = pageLang === 'en'
+      ? publication.description.one_line_en || publication.description.full_en || publication.description.one_line || publication.description.full
+      : publication.description.one_line || publication.description.full
+    const socialTitle = page && page.title ? page.title : publicationTitle
+    const socialDescription = page && page.abstract ? page.abstract : description
+    const image = page && page.cover ? page.cover : promo_image
+    const imageURL = image
+      ? new URL(path.posix.join(imageDir, image), url).toString()
+      : null
 
     const meta = [
       {
         property: 'og:title',
-        content: pageType != 'essay' ? publication.title : page.title
+        content: socialTitle
       },
       {
         property: 'og:url',
@@ -24,15 +40,19 @@ module.exports = function(eleventyConfig) {
       },
       {
         property: 'og:image',
-        content: pageType != 'essay'
-          ? promo_image
-          : page.cover || promo_image
+        content: imageURL
       },
       {
         property: 'og:description',
-        content: pageType != 'essay'
-          ? description.one_line || description.full
-          : page.abstract || description.one_line || description.full
+        content: socialDescription
+      },
+      {
+        property: 'og:locale',
+        content: pageLang === 'en' ? 'en_GB' : 'it_IT'
+      },
+      {
+        property: 'og:site_name',
+        content: publicationTitle
       }
     ]
 
@@ -44,16 +64,11 @@ module.exports = function(eleventyConfig) {
       meta.push({ property: 'og:book:release_date', content: pub_date })
     } else {
       meta.push({ property: 'og:type', content: 'article' })
-      meta.push({ property: 'og:site_name', content: publication.title })
       meta.push({ property: 'og:article:published_time', content: pub_date })
     }
 
-    /**
-     * Builds an array of page or publication contributor objects
-     */
     publication.contributor.forEach((contributor, { id }) => {
       if (!id) return
-      // resolve a page contributor id to a publication contributor
       contributor = publication.contributor[id] && contributor
 
       const { type, full_name, first_name, last_name } = contributor
@@ -66,9 +81,11 @@ module.exports = function(eleventyConfig) {
       }
     })
 
-    const metaTags = meta.map(({ property, content }) => (
-      `<meta property="${property}" content="${content}">`
-    ))
+    const metaTags = meta
+      .filter(({ content }) => content !== undefined && content !== null && content !== '')
+      .map(({ property, name, content }) => (
+        `<meta ${property ? `property="${property}"` : `name="${name}"`} content="${content}">`
+      ))
     return `${metaTags.join('\n')}`
   }
 }

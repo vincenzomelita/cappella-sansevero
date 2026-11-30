@@ -10,19 +10,23 @@ const path = require('path')
  */
 module.exports = function(eleventyConfig) {
   const { config, publication } = eleventyConfig.globalData
-  const { description, promo_image } = publication
+  const { promo_image } = publication
   const { imageDir } = config.figures
 
-  return function({ abstract, cover, layout }) {
-    const imagePath = () => {
-      if (!publication.url) return
-      if (layout !== 'essay' ) {
-        return promo_image && path.join(imageDir, promo_image)
-      } else {
-        const image = cover || promo_image
-        return image && path.join(imageDir, image)
-      }
-    }
+  return function({ abstract, cover, layout, page }) {
+    const pageLang = page && page.lang ? page.lang : publication.language || 'it'
+    const publicationTitle = pageLang === 'en'
+      ? publication.title_en || publication.title
+      : publication.title
+    const description = pageLang === 'en'
+      ? publication.description.one_line_en || publication.description.full_en || publication.description.one_line || publication.description.full
+      : publication.description.one_line || publication.description.full
+    const socialTitle = page && page.title ? page.title : publicationTitle
+    const socialDescription = abstract || description
+    const image = cover || promo_image
+    const imageURL = image
+      ? new URL(path.posix.join(imageDir, image), publication.url).toString()
+      : null
 
     const meta = [
       {
@@ -30,29 +34,24 @@ module.exports = function(eleventyConfig) {
         content: 'summary_large_image'
       },
       {
-        name: 'twitter:site',
-        content: layout !== 'essay' ? publication.url : null
-      },
-      {
         name: 'twitter:title',
-        content: publication.title
+        content: socialTitle
       },
       {
         name: 'twitter:description',
-        content: layout !== 'essay'
-          ? description.one_line || description.full
-          : abstract || description.one_line || description.full
+        content: socialDescription
       },
       {
         name: 'twitter:image',
-        content: imagePath()
+        content: imageURL
       }
     ]
 
-    const metaTags = meta.map(({ name, content }) => (
-      `<meta name="${name}" content="${content}">`
-    ))
+    const metaTags = meta
+      .filter(({ content }) => content !== undefined && content !== null && content !== '')
+      .map(({ name, content }) => (
+        `<meta name="${name}" content="${content}">`
+      ))
     return `${metaTags.join('\n')}`
   }
 }
-

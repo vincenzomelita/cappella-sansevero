@@ -11,7 +11,15 @@ const path = require('path')
 module.exports = function(eleventyConfig) {
   const { publication } = eleventyConfig.globalData
 
-  return function (params) {
+  return function ({ page } = {}) {
+    const pageLang = page && page.lang ? page.lang : publication.language || 'it'
+    const publicationTitle = pageLang === 'en'
+      ? publication.title_en || publication.title
+      : publication.title
+    const description = pageLang === 'en'
+      ? publication.description.one_line_en || publication.description.full_en || publication.description.one_line || publication.description.full
+      : publication.description.one_line || publication.description.full
+
     const links = [
       { rel: 'schema.dcterms', href: 'https://purl.org/dc/terms/' }
     ]
@@ -19,14 +27,14 @@ module.exports = function(eleventyConfig) {
     const meta = [
       {
         name: 'dcterms.title',
-        content: publication.title },
+        content: publicationTitle },
       {
         name: 'dcterms.date',
         content: publication.pub_date
       },
       {
         name: 'dcterms.description',
-        content: publication.description.one_line || publication.description.full
+        content: description
       },
       {
         name: 'dcterms.identifier',
@@ -34,7 +42,7 @@ module.exports = function(eleventyConfig) {
       },
       {
         name: 'dcterms.language',
-        content: publication.language
+        content: pageLang
       },
       {
         name: 'dcterms.rights',
@@ -60,7 +68,7 @@ module.exports = function(eleventyConfig) {
     publication.publisher.forEach(({ name, location }) => {
       meta.push({
         name: 'dcterms.publisher',
-        content: `${name}, ${location}`
+        content: location ? `${name}, ${location}` : name
       })
     })
 
@@ -75,9 +83,11 @@ module.exports = function(eleventyConfig) {
       `<link rel="${rel}" href="${href}">`
     ))
 
-    const metaTags = meta.map(({ name, content }) => (
-      `<meta name="${name}" content="${content}">`
-    ))
+    const metaTags = meta
+      .filter(({ content }) => content !== undefined && content !== null && content !== '')
+      .map(({ name, content }) => (
+        `<meta name="${name}" content="${content}">`
+      ))
 
     return `
     ${linkTags.join('\n')}
