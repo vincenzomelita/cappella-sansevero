@@ -21,7 +21,9 @@ module.exports = function(eleventyConfig) {
     const description = pageLang === 'en'
       ? publication.description.one_line_en || publication.description.full_en || publication.description.one_line || publication.description.full
       : publication.description.one_line || publication.description.full
-    const socialTitle = page && page.title ? page.title : publicationTitle
+    const socialTitle = layout === 'cover'
+      ? publicationTitle
+      : page && page.title ? page.title : publicationTitle
     const socialDescription = abstract || description
     const image = cover || promo_image
     const imageURL = image

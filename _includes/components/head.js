@@ -38,8 +38,11 @@ module.exports = function(eleventyConfig) {
       ? publication.description.one_line_en || publication.description.full_en || publication.description.one_line || publication.description.full
       : publication.description.one_line || publication.description.full
 
+    const isCover = layout === 'cover'
     const pageTitle = removeHTML(
-      title ? `${title} | ${publicationTitle}` : publicationTitle
+      isCover
+        ? publicationTitle
+        : title ? `${title} | ${publicationTitle}` : publicationTitle
     )
 
     const publisherLinks = publication.publisher
@@ -105,7 +108,7 @@ module.exports = function(eleventyConfig) {
 
         ${dublinCore({ page })}
 
-        ${opengraph({ page })}
+        ${opengraph({ canonicalURL, page })}
 
         ${twitterCard({ abstract, cover, layout, page })}
 

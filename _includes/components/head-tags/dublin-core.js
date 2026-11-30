@@ -19,6 +19,9 @@ module.exports = function(eleventyConfig) {
     const description = pageLang === 'en'
       ? publication.description.one_line_en || publication.description.full_en || publication.description.one_line || publication.description.full
       : publication.description.one_line || publication.description.full
+    const publicationDate = publication.pub_date instanceof Date
+      ? publication.pub_date.toISOString().slice(0, 10)
+      : publication.pub_date
 
     const links = [
       { rel: 'schema.dcterms', href: 'https://purl.org/dc/terms/' }
@@ -30,7 +33,7 @@ module.exports = function(eleventyConfig) {
         content: publicationTitle },
       {
         name: 'dcterms.date',
-        content: publication.pub_date
+        content: publicationDate
       },
       {
         name: 'dcterms.description',

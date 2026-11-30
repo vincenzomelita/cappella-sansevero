@@ -22,6 +22,8 @@ module.exports = function(eleventyConfig) {
       ? publication.description.full_en || publication.description.one_line_en || publication.description.full || publication.description.one_line || ''
       : publication.description.full || publication.description.one_line || ''
 
+    const isCover = page.layout === 'cover'
+
     const pageContributors = contributor
       ? contributor.map((contributor, { id }) => {
           contributor = id ? publication.contributor[id] : contributor
@@ -46,6 +48,10 @@ module.exports = function(eleventyConfig) {
           identifier: contributor.url
         }
       })
+
+    const publicationDate = publication.pub_date instanceof Date
+      ? publication.pub_date.toISOString().slice(0, 10)
+      : publication.pub_date
 
     const isbn = publication.identifier.isbn
     const promoImage = publication.promo_image
@@ -130,14 +136,14 @@ module.exports = function(eleventyConfig) {
       '@type': 'Article',
       author: [...pageContributors],
       description: (abstract || publicationDescription).replace(/\n/g,' '),
-      headline: title || publicationTitle,
+      headline: isCover ? publicationTitle : title || publicationTitle,
       image: pageImage,
       inLanguage: pageLang,
       partOf: {
         ...partOf(publication.pub_type),
         about,
         author: [...publicationContributors],
-        datePublished: publication.pub_date,
+        datePublished: publicationDate,
         dateModified: revision && revision.date,
         image: promoImage,
         license: publication.license.url,

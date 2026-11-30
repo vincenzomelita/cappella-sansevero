@@ -12,8 +12,11 @@ module.exports = function(eleventyConfig) {
   const { config, publication } = eleventyConfig.globalData
   const { imageDir } = config.figures
 
-  return function ({ page }) {
+  return function ({ canonicalURL, page }) {
     const { identifier, promo_image, pub_date, pub_type, url } = publication
+    const publicationDate = pub_date instanceof Date
+      ? pub_date.toISOString().slice(0, 10)
+      : pub_date
     const pageType = page && page.type
     const pageLang = page && page.lang ? page.lang : publication.language || 'it'
     const publicationTitle = pageLang === 'en'
@@ -22,7 +25,10 @@ module.exports = function(eleventyConfig) {
     const description = pageLang === 'en'
       ? publication.description.one_line_en || publication.description.full_en || publication.description.one_line || publication.description.full
       : publication.description.one_line || publication.description.full
-    const socialTitle = page && page.title ? page.title : publicationTitle
+    const isCover = page && page.layout === 'cover'
+    const socialTitle = isCover
+      ? publicationTitle
+      : page && page.title ? page.title : publicationTitle
     const socialDescription = page && page.abstract ? page.abstract : description
     const image = page && page.cover ? page.cover : promo_image
     const imageURL = image
@@ -36,7 +42,7 @@ module.exports = function(eleventyConfig) {
       },
       {
         property: 'og:url',
-        content: new URL(page.url, url).toString()
+        content: canonicalURL || new URL((page && page.url) || '/', url).toString()
       },
       {
         property: 'og:image',
@@ -61,10 +67,10 @@ module.exports = function(eleventyConfig) {
       meta.push({
         property: 'og:book:isbn', content: identifier.isbn && identifier.isbn.replace(/-/g, '')
       })
-      meta.push({ property: 'og:book:release_date', content: pub_date })
+      meta.push({ property: 'og:book:release_date', content: publicationDate })
     } else {
       meta.push({ property: 'og:type', content: 'article' })
-      meta.push({ property: 'og:article:published_time', content: pub_date })
+      meta.push({ property: 'og:article:published_time', content: publicationDate })
     }
 
     publication.contributor.forEach((contributor, { id }) => {
