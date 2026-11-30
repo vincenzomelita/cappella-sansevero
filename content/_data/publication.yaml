@@ -9,18 +9,25 @@
 
 # ------------------------------------------------------------------------------
 # The publication's base URL, i.e. 'https://www.my-publication.org'
-url: "https://quireac.dev-box.it"
+url: "https://catalogoscientifico.museosansevero.it"
 
 # ------------------------------------------------------------------------------
 # Title & Description
 title: MUSEO CAPPELLA SANSEVERO - Catalogo scientifico digitale
+title_en: MUSEO CAPPELLA SANSEVERO - Digital Scholarly Catalogue
 subtitle:
 reading_line:
 short_title:
 
 description:
-  one_line:
-  full: "Il Catalogo scientifico digitale del Museo Cappella San Severo è un innovativo progetto di editoria digitale che contiene schede curatoriali dedicate alle opere d'arte custodite presso il museo bergamasco. Le schede riportano informazioni sui materiali, le tecniche d’esecuzione e lo stato di conservazione di ciascuna opera. Se noto, indicano se esse erano state realizzate per un luogo e per un committente ben preciso e se facevano parte di un insieme ora disperso. Vengono inoltre discussi i problemi di attribuzione e datazione, raccontata la storia di chi ha posseduto le opere e molto altro."
+  one_line: "Catalogo scientifico digitale del Museo Cappella Sansevero di Napoli: trentuno schede su sculture, monumenti funerari e macchine anatomiche."
+  full: "Catalogo scientifico digitale del Museo Cappella Sansevero di Napoli: trentuno schede su sculture, monumenti funerari e macchine anatomiche."
+  one_line_en: "Digital scientific catalogue of the Museo Cappella Sansevero, Naples: thirty-one entries on its sculptures, funerary monuments, and anatomical machines."
+  full_en: "Digital scientific catalogue of the Museo Cappella Sansevero, Naples: thirty-one entries on its sculptures, funerary monuments, and anatomical machines."
+
+# Keep the review domain out of search indexes. Change to `index, follow` only
+# when the bilingual version is ready to be published on the official domain.
+robots: "noindex, nofollow"
 
 # ------------------------------------------------------------------------------
 # Publication Details
@@ -127,12 +134,7 @@ resource_link:
 # Subjects
 # ------------------------------------------------------------------------------
 
-subject:
-  - type: bisac
-    name: PHOTOGRAPHY / Subjects & Themes / Historical
-    identifer: PHO023100
-  - type: keywords
-    name: photography, black-and-white, great despression
+subject: []
 
 # ------------------------------------------------------------------------------
 # Revision History
@@ -148,4 +150,4 @@ repository_url:
 # Promo Image
 # ------------------------------------------------------------------------------
 
-promo_image: Cover_Accademia_Carrara.jpg
+promo_image: Cover_San_Severo.jpg
