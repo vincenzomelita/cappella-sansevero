@@ -322,7 +322,7 @@ figure_list:
 
   - id: "en-cat-6"
     src: "figures/6.jpg"
-    caption: "Pudicizia - Funerary monument to Cecilia Gaetani dell’Aquila d’Aragona, *Antonio Corradini*"
+    caption: "Pudicizia – Funerary monument to Cecilia Gaetani dell’Aquila d’Aragona, *Antonio Corradini*"
     manifestId: https://museosansevero.jarvis.memooria.org/meta/iiif/fa115785-64e2-42b7-ab9b-34a0f9141f1e/manifest
     canvasId: https://museosansevero.jarvis.memooria.org/meta/iiif/fa115785-64e2-42b7-ab9b-34a0f9141f1e/canvas/88959179-6949-4b9a-8926-836ededfb59a
     zoom: true
@@ -343,7 +343,7 @@ figure_list:
 
   - id: "en-cat-8"
     src: "figures/8.jpg"
-    caption: "Soavità del giogo coniugale - Funerary monument to Gaetana Mirelli, wife of Vincenzo di Sangro, eighth Prince of Sansevero, *Paolo Persico*"
+    caption: "Soavità del giogo coniugale – Funerary monument to Gaetana Mirelli, wife of Vincenzo di Sangro, eighth Prince of Sansevero, *Paolo Persico*"
     manifestId: https://museosansevero.jarvis.memooria.org/meta/iiif/2f7aa5d6-909a-428e-8f5a-9e3fc2314cc5/manifest
     canvasId: https://museosansevero.jarvis.memooria.org/meta/iiif/2f7aa5d6-909a-428e-8f5a-9e3fc2314cc5/canvas/f8412b6d-165d-4b39-b911-5b5c94188d4d
     zoom: true
@@ -357,7 +357,7 @@ figure_list:
 
   - id: "en-cat-10"
     src: "figures/10.jpg"
-    caption: "Zelo della Religione - Funerary monument to Ippolita del Carretto and Adriana Carafa della Spina, first and second wives of Giovan Francesco di Sangro, first Prince of Sansevero, *Fortunato Onelli et al.; Francesco Celebrano: master of works*"
+    caption: "Zelo della Religione – Funerary monument to Ippolita del Carretto and Adriana Carafa della Spina, first and second wives of Giovan Francesco di Sangro, first Prince of Sansevero, *Fortunato Onelli et al.; Francesco Celebrano: master of works*"
     manifestId: https://museosansevero.jarvis.memooria.org/meta/iiif/a80046df-1c54-4952-a78c-0daa582fecad/manifest
     canvasId: https://museosansevero.jarvis.memooria.org/meta/iiif/a80046df-1c54-4952-a78c-0daa582fecad/canvas/59160bd7-16a8-4e42-9438-1291901abc64
     zoom: true
@@ -371,7 +371,7 @@ figure_list:
 
   - id: "en-cat-12"
     src: "figures/12.jpg"
-    caption: "Liberalità - Funerary monument to Giulia Gaetani dell’Aquila d’Aragona, wife of Paolo di Sangro, fourth Prince of Sansevero, *Francesco Maria Queirolo*"
+    caption: "Liberalità – Funerary monument to Giulia Gaetani dell’Aquila d’Aragona, wife of Paolo di Sangro, fourth Prince of Sansevero, *Francesco Maria Queirolo*"
     manifestId: https://museosansevero.jarvis.memooria.org/meta/iiif/fcf6ceee-c65f-4e54-b50f-cce1f027671b/manifest
     canvasId: https://museosansevero.jarvis.memooria.org/meta/iiif/fcf6ceee-c65f-4e54-b50f-cce1f027671b/canvas/64b8daf8-efb4-4402-8fbb-54db4448e502
     zoom: true
@@ -385,14 +385,14 @@ figure_list:
 
   - id: "en-cat-14"
     src: "figures/14.jpg"
-    caption: "Decoro - Funerary monument to Isabella della Tolfa and Laudomia Milano, first and second wives of Giovan Francesco di Sangro, third Prince of Sansevero, *Antonio Corradini*"
+    caption: "Decoro – Funerary monument to Isabella della Tolfa and Laudomia Milano, first and second wives of Giovan Francesco di Sangro, third Prince of Sansevero, *Antonio Corradini*"
     manifestId: https://museosansevero.jarvis.memooria.org/meta/iiif/8a999b64-e651-4315-a283-cb7267ef32a3/manifest
     canvasId: https://museosansevero.jarvis.memooria.org/meta/iiif/8a999b64-e651-4315-a283-cb7267ef32a3/canvas/a326bcda-7584-47a4-b7ec-042a5a01e6de
     zoom: true
 
   - id: "en-cat-15"
     src: "figures/15.jpg"
-    caption: "Funerary monument to Giovan Francesco di Sangro, third Prince of Sansevero (Mestizia?), *Antonio Corradini*"
+    caption: "Funerary monument to Giovan Francesco di Sangro, third Prince of Sansevero (_Mestizia_?), *Antonio Corradini*"
     manifestId: https://museosansevero.jarvis.memooria.org/meta/iiif/a8faadb2-d916-4923-86f6-a64412b5e82a/manifest
     canvasId: https://museosansevero.jarvis.memooria.org/meta/iiif/a8faadb2-d916-4923-86f6-a64412b5e82a/canvas/7a136dcb-d563-4bc0-863c-dfc9165dab00
     zoom: true
@@ -413,7 +413,7 @@ figure_list:
 
   - id: "en-cat-18"
     src: "figures/18.jpg"
-    caption: "Amor divino - Funerary monument to Giovanna di Sangro of the Marquesses of San Lucido, wife of Giovan Francesco di Sangro, fifth Prince of Sansevero (formerly a statue for the monument to Paolo and Ferdinando di Sangro), *Michelangelo Naccherino; with contributions by Francesco Maria Queirolo (?)*"
+    caption: "Amor divino – Funerary monument to Giovanna di Sangro of the Marquesses of San Lucido, wife of Giovan Francesco di Sangro, fifth Prince of Sansevero (formerly a statue for the monument to Paolo and Ferdinando di Sangro), *Michelangelo Naccherino; with contributions by Francesco Maria Queirolo (?)*"
     manifestId: https://museosansevero.jarvis.memooria.org/meta/iiif/8f270399-4bb5-4c0a-8562-45416d6a548f/manifest
     canvasId: https://museosansevero.jarvis.memooria.org/meta/iiif/8f270399-4bb5-4c0a-8562-45416d6a548f/canvas/7578a2de-b07c-43a5-b4c4-bfd9acf8d4e9
     zoom: true
@@ -427,7 +427,7 @@ figure_list:
 
   - id: "en-cat-20"
     src: "figures/20.jpg"
-    caption: "Educazione - Funerary monument to Girolama Caracciolo and Clarice Carafa di Stigliano, first and second wives of Paolo di Sangro, second Prince of Sansevero, *Francesco Maria Queirolo*"
+    caption: "Educazione – Funerary monument to Girolama Caracciolo and Clarice Carafa di Stigliano, first and second wives of Paolo di Sangro, second Prince of Sansevero, *Francesco Maria Queirolo*"
     manifestId: https://museosansevero.jarvis.memooria.org/meta/iiif/59a48593-38bf-4e8a-a2a7-d33089eed38f/manifest
     canvasId: https://museosansevero.jarvis.memooria.org/meta/iiif/59a48593-38bf-4e8a-a2a7-d33089eed38f/canvas/54d76b37-b2dc-443a-8e71-b6913cdc51c3
     zoom: true
@@ -441,7 +441,7 @@ figure_list:
 
   - id: "en-cat-22"
     src: "figures/22.jpg"
-    caption: "Dominio di sé stessi - Funerary monument to Geronima Loffredo, wife of Paolo di Sangro, sixth Prince of Sansevero, *Francesco Celebrano*"
+    caption: "Dominio di sé stessi – Funerary monument to Geronima Loffredo, wife of Paolo di Sangro, sixth Prince of Sansevero, *Francesco Celebrano*"
     manifestId: https://museosansevero.jarvis.memooria.org/meta/iiif/d1c4b2ec-031f-4764-88f3-8d8aa4f19cb6/manifest
     canvasId: https://museosansevero.jarvis.memooria.org/meta/iiif/d1c4b2ec-031f-4764-88f3-8d8aa4f19cb6/canvas/a9cdb951-95f6-4993-bbc1-ff6934f0a824
     zoom: true
@@ -462,14 +462,14 @@ figure_list:
 
   - id: "en-cat-25"
     src: "figures/25.jpg"
-    caption: "Sincerità - Funerary monument to Carlotta Gaetani dell’Aquila d’Aragona, wife of Raimondo di Sangro, seventh Prince of Sansevero, *Francesco Maria Queirolo; Paolo Persico: putto with doves*"
+    caption: "Sincerità – Funerary monument to Carlotta Gaetani dell’Aquila d’Aragona, wife of Raimondo di Sangro, seventh Prince of Sansevero, *Francesco Maria Queirolo; Paolo Persico: putto with doves*"
     manifestId: https://museosansevero.jarvis.memooria.org/meta/iiif/3cf2a050-bc67-46f7-98bf-6fa9089bc31a/manifest
     canvasId: https://museosansevero.jarvis.memooria.org/meta/iiif/3cf2a050-bc67-46f7-98bf-6fa9089bc31a/canvas/bc69115d-1041-40f0-99a3-150fa250bcc2
     zoom: true
 
   - id: "en-cat-26"
     src: "figures/26.jpg"
-    caption: "Disinganno - Funerary monument to Antonio di Sangro, Duke of Torremaggiore, *Francesco Maria Queirolo; Giuseppe Sanmartino: relief with Christ Healing the Man Born Blind on the base*"
+    caption: "Disinganno – Funerary monument to Antonio di Sangro, Duke of Torremaggiore, *Francesco Maria Queirolo; Giuseppe Sanmartino:* relief with *Cristo che guarisce il cieco nato* on the base"
     manifestId: https://museosansevero.jarvis.memooria.org/meta/iiif/2726e7f9-b3e6-4520-b9a5-511e7f3fa078/manifest
     canvasId: https://museosansevero.jarvis.memooria.org/meta/iiif/2726e7f9-b3e6-4520-b9a5-511e7f3fa078/canvas/ccdede87-8dd3-4334-b7d9-e9e6260bb688
     zoom: true

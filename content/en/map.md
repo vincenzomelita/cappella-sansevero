@@ -27,7 +27,7 @@ outputs: html
 # Nave
 
 1. [Compianto sul Cristo morto](/en/catalogue/1/)
-2. [Gloria angelica; Pietà](/en/catalogue/2/)
+2. [*Gloria angelica*; *Pietà*](/en/catalogue/2/)
 3. [Angeli e putti con i simboli della Passione](/en/catalogue/3/)
 4. [Funerary monument to Alessandro di Sangro, Patriarch of Alexandria](/en/catalogue/4/)
 5. [Cristo velato](/en/catalogue/5/)
@@ -55,7 +55,7 @@ outputs: html
 27. [Six medallions with portraits of cardinals of the House of Di Sangro](/en/catalogue/27/)
 28. [Gloria del Paradiso (Paradiso dei Di Sangro)](/en/catalogue/28/)
 
-# Cavea
+# *Cavea*
 
 29. [Macchine anatomiche](/en/catalogue/29/)
 
